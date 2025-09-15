@@ -1,0 +1,70 @@
+CREATE TABLE COLLEGE(
+ c_id INT PRIMARY KEY,
+ name VARCHAR(100),
+ location VARCHAR(100),
+ established_year INT
+);
+
+CREATE TABLE STUDENT(
+ s_id INT PRIMARY KEY,
+ Name VARCHAR(100),
+ major VARCHAR(100),
+ c_id INT,
+ FOREIGN KEY(c_id) REFERENCES College(c_id) 
+);
+
+CREATE TABLE LIBRARY(
+ lib_id INT PRIMARY KEY,
+ name VARCHAR(100),
+ books_count INT,
+ c_id INT,
+ FOREIGN KEY (c_id)REFERENCES College(c_id)
+);
+
+INSERT INTO College VALUES
+ (1,'Greenfield college', 'Mumbai',1995),
+ (2,'Sunrise Institute','Delhi',2001),
+ (3,'Oceanview University', 'Chennai',1988),
+ (4,'Hilltop College', 'Pune',1992),
+ (5,'Metrotech college', 'Hyderabad',2005),
+ (6,'Silverline Academy', 'Banglore',1999),
+ (7,'Riverbank college', 'kolkata',1990),
+ (8,'Skyline University','Ahemdabad',2003),
+ (9,'Everest Institute', 'Nagpur',1997),
+ (10,'Lakeside college', 'Jaipur',2001);
+ 
+select * from college
+
+INSERT INTO student VALUES
+(101,'Amit Sahu','computer Science',1),
+(102,'Priya Verma','Physics Science',2),
+(103,'Rahul Mehta','Mathematics',3),
+(104,'Sneha Rao','Biology',4),
+(105,'Karan Patel','chemistry Science',5),
+(106,'Neha Singh','Economics',6),
+(107,'Vikram Das','History',7),
+(108,'Anjali Nair','English',8),
+(109,'Rohit Jain','Art',9),
+(110,'Amita Joshi','psychology',10);
+
+select * from Student
+
+
+INSERT INTO library VAlUES
+ (201,'Central library',12000,1),
+ (202,'Science library',8000,2),
+ (203,'Math library',9000,3),
+ (204,'Bio library',11000,4),
+ (205,'Chem library',7000,5),
+ (206,'Econ library',6000,6),
+ (207,'History library',5000,7),
+ (208,'lit library',72000,8),
+ (209,'Tech library',42000,9),
+ (210,'psych library',52000,10);
+
+
+
+
+
+
+ 
